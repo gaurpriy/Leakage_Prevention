@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor Underwriting Leakage Detection — Live Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header>
+  <div class="header-left">
+    <div class="logo">IL</div>
+    <div>
+      <div class="header-title">AI-Driven Leakage Detection</div>
+      <div class="header-sub">Motor Underwriting · Live Demo</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="stat-pill" id="stat-total">0 policies run</div>
+    <div class="stat-pill green" id="stat-approve">0 approved</div>
+    <div class="stat-pill amber" id="stat-review">0 review</div>
+    <div class="stat-pill red" id="stat-hold">0 hold</div>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT: Case list -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Test Cases</div>
+    <div class="sidebar-subtitle">Click any case to run it live</div>
+    <div id="case-list"></div>
+    <div class="sidebar-divider"></div>
+    <button class="run-all-btn" onclick="runAllCases()">▶  Run All Cases</button>
+    <button class="reset-btn" onclick="resetAll()">↺  Reset</button>
+  </aside>
+
+  <!-- CENTRE: Live result -->
+  <main class="centre">
+    <div class="centre-empty" id="centre-empty">
+      <div class="empty-icon">⬡</div>
+      <div class="empty-title">Select a case to begin</div>
+      <div class="empty-sub">Click any case on the left, or press "Run All Cases" to see the system in action</div>
+    </div>
+    <div id="centre-result" style="display:none"></div>
+  </main>
+
+  <!-- RIGHT: Summary dashboard -->
+  <aside class="dashboard">
+    <div class="sidebar-title">Session Summary</div>
+    <div class="dash-cards">
+      <div class="dash-card">
+        <div class="dash-val" id="d-total">0</div>
+        <div class="dash-label">Policies Checked</div>
+      </div>
+      <div class="dash-card green">
+        <div class="dash-val" id="d-approve">0</div>
+        <div class="dash-label">Auto-Approved</div>
+      </div>
+      <div class="dash-card amber">
+        <div class="dash-val" id="d-review">0</div>
+        <div class="dash-label">Manual Review</div>
+      </div>
+      <div class="dash-card red">
+        <div class="dash-val" id="d-hold">0</div>
+        <div class="dash-label">Held / Blocked</div>
+      </div>
+    </div>
+
+    <div class="dash-section-title" style="margin-top:20px">Detection Rate</div>
+    <div class="detection-bar-wrap">
+      <div class="detection-bar">
+        <div class="bar-seg green"  id="bar-approve" style="width:0%"></div>
+        <div class="bar-seg amber"  id="bar-review"  style="width:0%"></div>
+        <div class="bar-seg red"    id="bar-hold"    style="width:0%"></div>
+      </div>
+      <div class="bar-legend">
+        <span class="leg green">Approved</span>
+        <span class="leg amber">Review</span>
+        <span class="leg red">Hold</span>
+      </div>
+    </div>
+
+    <div class="dash-section-title" style="margin-top:20px">Flags Found</div>
+    <div id="flag-breakdown"></div>
+
+    <div class="dash-section-title" style="margin-top:20px">Run Log</div>
+    <div id="run-log"></div>
+  </aside>
+
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
